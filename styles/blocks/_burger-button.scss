@@ -1,0 +1,42 @@
+@use '../helpers' as *;
+
+.burger-button{
+    @include square(rem(45));
+    display: inline-flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: rem(6.5) rem(0);
+    color: var(--color-light);
+    background-color: transparent;
+    border: none;
+
+    @include hover{
+        color: var(--color-gray-50);
+    }
+
+    &.is-active{
+        .burger-button__line{
+            &:first-of-type{
+                rotate: 45deg;
+                transform-origin: 0;
+                translate: 0.25em -0.1em;
+                
+            }
+            &:nth-child(2){
+                rotate: -45deg;
+                transition: 0.25em 0.2em;
+            }
+            &:last-of-type{
+                width: 0;
+            }
+        }
+    }
+    
+    &__line{
+        background-color: currentColor;
+        width: 100%;
+        height: rem(5);
+        border-radius: 1rem;
+        transition-duration: var(--transition-duration);
+    }
+}

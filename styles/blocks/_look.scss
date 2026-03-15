@@ -1,0 +1,186 @@
+@use '../helpers' as *;
+
+.look {
+    padding: rem(40) 0;
+
+    @include laptop {
+        padding: rem(30) 0;
+    }
+
+    @include mobile {
+        padding: rem(20) 0;
+    }
+
+    &__header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: rem(20);
+
+        @include mobile {
+            margin-bottom: rem(15);
+        }
+    }
+
+    &__header-content {
+        flex-grow: 1;
+        padding-right: rem(20);
+    }
+
+    &__title {
+        font-size: rem(24);
+        font-weight: 600;
+        margin: 0 0 rem(5);
+        line-height: 1.2;
+
+        @include laptop {
+            font-size: rem(22);
+        }
+
+        @include mobile {
+            font-size: rem(20);
+        }
+    }
+
+    &__subtitle {
+        font-size: rem(14);
+        color: var(--text-secondary);
+        margin: 0;
+    }
+
+    &__favorite {
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: rem(5);
+        color: var(--text-secondary);
+        transition: color 0.3s ease;
+
+        &:hover {
+            color: var(--color-red);
+        }
+
+        &.active {
+            color: var(--color-red);
+        }
+
+        .icon {
+            @include square(rem(24));
+            @include flex-center;
+        }
+    }
+
+    &__content {
+        display: flex;
+        flex-direction: row-reverse;
+        gap: rem(40);
+
+        @include laptop {
+            gap: rem(30);
+        }
+
+        @include mobile {
+            gap: rem(20);
+        }
+    }
+
+    &__image-container {
+        width: 45%;
+        flex-shrink: 0;
+        border: 1px solid #e0e0e0;
+        overflow: hidden;
+        background-color: var(--color-light);
+        padding: rem(10);
+
+        @include mobile {
+            width: 50%;
+        }
+    }
+
+    &__image {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    &__text-content {
+        width: 55%;
+        display: flex;
+        flex-direction: column;
+        gap: rem(20);
+
+        @include mobile {
+            width: 50%;
+            gap: rem(15);
+        }
+    }
+
+    &__description {
+        font-size: rem(14);
+        line-height: 1.6;
+        color: var(--text-color);
+
+        p {
+            margin: 0 0 rem(16);
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+        }
+    }
+
+    &__elements {
+        margin-top: rem(20);
+    }
+
+    &__elements-title {
+        font-size: rem(16);
+        font-weight: 600;
+        margin: 0 0 rem(15);
+    }
+
+    &__elements-list {
+        display: flex;
+        flex-direction: column;
+        gap: rem(15);
+    }
+
+    &__element {
+        &-title {
+            font-size: rem(14);
+            font-weight: 600;
+            margin: 0 0 rem(8);
+            color: var(--text-color);
+        }
+
+        &-features {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            font-size: rem(14);
+            line-height: 1.5;
+            color: var(--text-color);
+
+            li {
+                position: relative;
+                padding-left: rem(12);
+                margin-bottom: rem(6);
+
+                &:last-child {
+                    margin-bottom: 0;
+                }
+
+                &::before {
+                    content: '';
+                    position: absolute;
+                    left: 0;
+                    top: rem(8);
+                    width: rem(4);
+                    height: rem(4);
+                    border-radius: 50%;
+                    background-color: var(--text-secondary);
+                }
+            }
+        }
+    }
+} 

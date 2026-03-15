@@ -1,0 +1,34 @@
+@use 'helpers' as *;
+
+:root {
+    --color-light: #FFFFFF;
+    --color-dark: #000000;
+    --color-dark-10: #1A1A1A;
+    --color-dark-15: #262326;
+    --color-dark-20: #333333;
+    --color-dark-40: #666666;
+    --color-gray-50: #7E7E81;
+    --color-milk-60: #F8F8F5;
+    --color-red: #ff0000e4;
+
+    --border: #{rem(1)} solid var(--color-dark-10);
+
+    --font-family-base: 'Unbounded', sans-serif;
+    --font-family-accent: 'Unbounded', sans-serif;
+
+    --container-width: #{rem(1440)};
+    --container-padding-x: #{rem(16)};
+
+    --transition-duration: 0.2s;
+
+    --card-radius: 12px;
+    --card-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    --text-color: #333;
+    --text-secondary: #666;
+
+    @include laptop {
+        --container-width: #{rem(1280)};
+    }
+}
+
+// Articles

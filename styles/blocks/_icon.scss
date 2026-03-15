@@ -1,0 +1,27 @@
+@use '../helpers' as *;
+
+.icon{
+    display: inline-flex;
+    align-items: center;
+    column-gap: rem(10);
+
+    &::after{
+        --size-width: #{rem(45)};
+
+        width: #{rem(25)};
+        height: #{rem(20)};
+
+        content: '';
+        flex-shrink: 0;
+        background-position: center;
+        background-size: contain;
+        background-repeat: no-repeat;
+    }
+
+    &--empty-heart{
+        &::after{
+            background-image: url('../../icons/heart-empty_white.svg');
+        }
+        
+    }
+}

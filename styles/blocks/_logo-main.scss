@@ -1,0 +1,15 @@
+@use '../helpers' as *;
+
+.logo-main{
+    &__gif{
+        padding: rem(25) rem(200);
+        width: 100%;
+
+        align-items: center;
+        padding: auto;
+
+        @include mobile{
+            padding: rem(55) rem(18);
+        }
+    }
+}

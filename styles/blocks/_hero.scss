@@ -1,0 +1,117 @@
+@use '../helpers' as *;
+
+.hero {
+    &__articles {
+        position: relative;
+        overflow: hidden;
+
+        list-style: none;
+
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        &-signature {
+            padding-top: rem(10);
+            padding-left: rem(21);
+            margin: 0;
+
+            line-height: 1;
+        }
+
+        &-line {
+            width: 100%;
+            height: rem(2.5);
+            background-color: var(--color-dark);
+
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+
+            margin-top: 0
+        }
+
+        &-item-elements {
+            display: flex;
+            flex-direction: column;
+            align-items: end;
+        }
+
+        &-item-pic {
+            height: rem(450);
+            width: 100%;
+            object-fit: cover;
+            //border-radius: rem(2);
+        }
+
+        &-item-text {
+            @include fluid-text(20, 10);
+            font-weight: 400;
+        }
+
+        &-item {
+            &.scroller {
+                &__inner {
+                    padding-top: rem(18);
+                    display: flex;
+                    gap: rem(15);
+
+                    white-space: nowrap;
+
+                    @include laptop {
+                        gap: rem(5);
+                    }
+                }
+            }
+        }
+
+        &-item {
+            &.scroller {
+                &__inner {
+                    width: max-content;
+                    flex-wrap: wrap;
+                    animation: scroll 15s linear infinite;
+                }
+            }
+        }
+
+        &-item {
+            &.scroller {
+                &[data-direction='right'] {
+                    --_animation-direction: reverse;
+                }
+
+                &[data-direction="left"] {
+                    --_animation-direction: forwards;
+                }
+
+                &[data-speed="fast"] {
+                    --_animation-duration: 20s;
+                }
+
+                &[data-speed="slow"] {
+                    --_animation-duration: 60s;
+                }
+            }
+        }
+
+        @keyframes scroll {
+            to {
+                transform: translate(calc(-50% - rem(0.5)));
+            }
+        }
+
+        &-item-elements {
+            cursor: pointer;
+            transition: all 45s;
+        }
+
+        &-item {
+            &.scroller{
+                &__inner:hover {
+                    animation-play-state: paused;
+                }
+            }
+        }
+    }
+}
